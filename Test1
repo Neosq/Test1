@@ -1,0 +1,283 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+local hum = char:WaitForChild("Humanoid")
+
+local animBundles = {
+    ["Adidas Aura"] = { idle = "rbxassetid://110211186840347", walk = "rbxassetid://83842218823011", run = "rbxassetid://118320322718866", jump = "rbxassetid://109996626521204", fall = "rbxassetid://95603166884636", climb = "rbxassetid://97824616490448", swim = "rbxassetid://134530128383903" },
+    ["Adidas Community"] = { idle = "rbxassetid://122257458498464", walk = "rbxassetid://122150855457006", run = "rbxassetid://82598234841035", jump = "rbxassetid://75290611992385", fall = "rbxassetid://98600215928904", climb = "rbxassetid://88763136693023", swim = "rbxassetid://133308483266208" },
+    ["Wicked Dancing"] = { idle = "rbxassetid://92849173543269", walk = "rbxassetid://73718308412641", run = "rbxassetid://135515454877967", jump = "rbxassetid://78508480717326", fall = "rbxassetid://78147885297412", climb = "rbxassetid://129447497744818", swim = "rbxassetid://110657013921774" },
+    ["Catwalk Glam"] = { idle = "rbxassetid://133806214992291", walk = "rbxassetid://109168724482748", run = "rbxassetid://81024476153754", jump = "rbxassetid://116936326516985", fall = "rbxassetid://92294537340807", climb = "rbxassetid://119377220967554", swim = "rbxassetid://134591743181628" },
+    ["NFL"] = { idle = "rbxassetid://92080889861410", walk = "rbxassetid://110358958299415", run = "rbxassetid://117333533048078", jump = "rbxassetid://119846112151352", fall = "rbxassetid://129773241321032", climb = "rbxassetid://134630013742019", swim = "rbxassetid://132697394189921" },
+    ["Wicked Popular"] = { idle = "rbxassetid://118832222982049", walk = "rbxassetid://92072849924640", run = "rbxassetid://72301599441680", jump = "rbxassetid://104325245285198", fall = "rbxassetid://121152442762481", climb = "rbxassetid://131326830509784", swim = "rbxassetid://99384245425157" },
+    ["Unboxed"] = { idle = "rbxassetid://98281136301627", walk = "rbxassetid://90478085024465", run = "rbxassetid://134824450619865", jump = "rbxassetid://121454505477205", fall = "rbxassetid://94788218468396", climb = "rbxassetid://121145883950231", swim = "rbxassetid://105962919001086" },
+    ["Adidas Sports"] = { idle = "rbxassetid://18537376492", walk = "rbxassetid://18537392113", run = "rbxassetid://18537384940", jump = "rbxassetid://18537380791", fall = "rbxassetid://18537367238", climb = "rbxassetid://18537363391", swim = "rbxassetid://18537389531" },
+    ["No Boundaries"] = { idle = "rbxassetid://18747067405", walk = "rbxassetid://18747074203", run = "rbxassetid://18747070484", jump = "rbxassetid://18747069148", fall = "rbxassetid://18747062535", climb = "rbxassetid://18747060903", swim = "rbxassetid://18747073181" },
+    ["Bold Elf"] = { idle = "rbxassetid://16738333868", walk = "rbxassetid://16738340646", run = "rbxassetid://16738337225", jump = "rbxassetid://16738336650", fall = "rbxassetid://16738333171", climb = "rbxassetid://16738332169", swim = "rbxassetid://16738339158" },
+    ["Astronaut"] = { idle = "rbxassetid://10921034824", walk = "rbxassetid://10921046031", run = "rbxassetid://10921039308", jump = "rbxassetid://10921042494", fall = "rbxassetid://10921040576", climb = "rbxassetid://10921032124", swim = "rbxassetid://10921044000" },
+
+    ["Toy"] = { run = "rbxassetid://782842708", walk = "rbxassetid://782843345", jump = "rbxassetid://782847020", idle = "rbxassetid://782841498", fall = "rbxassetid://782846423", swim = "rbxassetid://782844582", climb = "rbxassetid://782843869" },
+    ["Levitation"] = { run = "rbxassetid://616010382", walk = "rbxassetid://616013216", jump = "rbxassetid://616008936", idle = "rbxassetid://616006778", fall = "rbxassetid://616005863", swim = "rbxassetid://616011509", climb = "rbxassetid://616003713" },
+    ["Ninja"] = { run = "rbxassetid://656118852", walk = "rbxassetid://656121766", jump = "rbxassetid://656117878", idle = "rbxassetid://656117400", fall = "rbxassetid://656115606", swim = "rbxassetid://656119721", climb = "rbxassetid://656114359" },
+    ["Oldschool"] = { run = "rbxassetid://5319844329", walk = "rbxassetid://5319847204", jump = "rbxassetid://5319841935", idle = "rbxassetid://5319816693", fall = "rbxassetid://5319839762", swim = "rbxassetid://5319850266", climb = "rbxassetid://5319837488" },
+    ["Werewolf"] = {
+        run = "rbxassetid://1083216690",
+        walk = "rbxassetid://1083218792",
+        jump = "rbxassetid://1083218792",
+        idle = "rbxassetid://1083195517",
+        fall = "rbxassetid://1083189019",
+        swim = "rbxassetid://1083222527",
+        climb = "rbxassetid://1083182000"
+    },
+    ["Zombie"] = {
+        run = "rbxassetid://616163682",
+        walk = "rbxassetid://616168032",
+        jump = "rbxassetid://616161997",
+        idle = "rbxassetid://616158929",
+        fall = "rbxassetid://616157476",
+        swim = "rbxassetid://616165109",
+        climb = "rbxassetid://616156119"
+    },
+    ["Knight"] = {
+        run = "rbxassetid://657564596",
+        walk = "rbxassetid://657552124",
+        jump = "rbxassetid://658409194",
+        idle = "rbxassetid://657595757",
+        fall = "rbxassetid://657600338",
+        swim = "rbxassetid://657560551",
+        climb = "rbxassetid://658360781"
+    },
+    ["Elder"] = {
+        run = "rbxassetid://845403856",
+        walk = "rbxassetid://845403127",
+        jump = "rbxassetid://845398858",
+        idle = "rbxassetid://845397899",
+        fall = "rbxassetid://845396048",
+        swim = "rbxassetid://845401742",
+        climb = "rbxassetid://845392038"
+    },
+    ["Superhero"] = {
+        run = "rbxassetid://616117076",
+        walk = "rbxassetid://616122287",
+        jump = "rbxassetid://616115533",
+        idle = "rbxassetid://616111295",
+        fall = "rbxassetid://616108001",
+        swim = "rbxassetid://616119360",
+        climb = "rbxassetid://616104706"
+    },
+        ["Stylish"] = {
+        run = "rbxassetid://616140816",
+        walk = "rbxassetid://616146177",
+        jump = "rbxassetid://616139451",
+        idle = "rbxassetid://616136790",
+        fall = "rbxassetid://616134815",
+        swim = "rbxassetid://616143378",
+        climb = "rbxassetid://616133594"
+    },
+    ["Robot"] = {
+        run = "rbxassetid://616091570",
+        walk = "rbxassetid://616095330",
+        jump = "rbxassetid://616090535",
+        idle = "rbxassetid://616088211",
+        fall = "rbxassetid://616087089",
+        swim = "rbxassetid://616092998",
+        climb = "rbxassetid://616086039"
+    },
+    ["Rthro"] = {
+        run = "rbxassetid://2510198475",
+        walk = "rbxassetid://2510202577",
+        jump = "rbxassetid://2510197830",
+        idle = "rbxassetid://2510196951",
+        fall = "rbxassetid://2510195892",
+        swim = "rbxassetid://2510199791",
+        climb = "rbxassetid://2510192778"
+    },
+    ["Mage"] = {
+        run = "rbxassetid://707861613",
+        walk = "rbxassetid://707897309",
+        jump = "rbxassetid://707853694",
+        idle = "rbxassetid://707742142",
+        fall = "rbxassetid://707829716",
+        swim = "rbxassetid://707876443",
+        climb = "rbxassetid://707826056"
+    },
+    ["Cartoony"] = {
+        run = "rbxassetid://742638842",
+        walk = "rbxassetid://742640026",
+        jump = "rbxassetid://742637942",
+        idle = "rbxassetid://742637544",
+        fall = "rbxassetid://742637151",
+        swim = "rbxassetid://742639220",
+        climb = "rbxassetid://742636889"
+    },
+    ["Bubbly"] = {
+        run = "rbxassetid://910034870",
+        walk = "rbxassetid://910034968",
+        jump = "rbxassetid://910028516",
+        idle = "rbxassetid://910004836",
+        fall = "rbxassetid://910001910",
+        swim = "rbxassetid://910030921",
+        climb = "rbxassetid://909997997"
+    },
+    ["Vampire"] = {
+        run = "rbxassetid://1083462077",
+        walk = "rbxassetid://1083473930",
+        jump = "rbxassetid://1083455352",
+        idle = "rbxassetid://1083445855",
+        fall = "rbxassetid://1083443587",
+        swim = "rbxassetid://1083464683",
+        climb = "rbxassetid://1083439238"
+    },
+    ["Pirate"] = {
+        run = "rbxassetid://750783738",
+        walk = "rbxassetid://750785693",
+        jump = "rbxassetid://750782230",
+        idle = "rbxassetid://750781874",
+        fall = "rbxassetid://750780242",
+        swim = "rbxassetid://750784579",
+        climb = "rbxassetid://750779899"
+    },
+}
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "AnimationsGui"
+ScreenGui.Parent = player:WaitForChild("PlayerGui")
+ScreenGui.ResetOnSpawn = false
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+MainFrame.Position = UDim2.new(0.5, -150, 0.5, -200)
+MainFrame.Size = UDim2.new(0, 300, 0, 400)
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 10)
+
+local TopBar = Instance.new("Frame")
+TopBar.Name = "TopBar"
+TopBar.Parent = MainFrame
+TopBar.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+TopBar.Size = UDim2.new(1, 0, 0, 40)
+Instance.new("UICorner", TopBar).CornerRadius = UDim.new(0, 10)
+
+local Title = Instance.new("TextLabel")
+Title.Parent = TopBar
+Title.BackgroundTransparency = 1
+Title.Position = UDim2.new(0, 10, 0, 0)
+Title.Size = UDim2.new(0, 200, 1, 0)
+Title.Font = Enum.Font.GothamBold
+Title.Text = "FE Animations"
+Title.TextColor3 = Color3.new(1, 1, 1)
+Title.TextSize = 14
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+local CloseButton = Instance.new("TextButton")
+CloseButton.Parent = TopBar
+CloseButton.BackgroundColor3 = Color3.fromRGB(220, 50, 50)
+CloseButton.Position = UDim2.new(1, -35, 0.5, -12.5)
+CloseButton.Size = UDim2.new(0, 25, 0, 25)
+CloseButton.Text = "X"
+CloseButton.TextColor3 = Color3.new(1, 1, 1)
+Instance.new("UICorner", CloseButton).CornerRadius = UDim.new(0, 5)
+
+local ScrollFrame = Instance.new("ScrollingFrame")
+ScrollFrame.Parent = MainFrame
+ScrollFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+ScrollFrame.Position = UDim2.new(0, 10, 0, 50)
+ScrollFrame.Size = UDim2.new(1, -20, 1, -60)
+ScrollFrame.ScrollBarThickness = 6
+ScrollFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+
+local UIListLayout = Instance.new("UIListLayout")
+UIListLayout.Parent = ScrollFrame
+UIListLayout.Padding = UDim.new(0, 5)
+
+local UserInputService = game:GetService("UserInputService")
+local dragging, dragStart, startPos
+
+local function update(input)
+    local delta = input.Position - dragStart
+    MainFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+end
+
+TopBar.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPos = MainFrame.Position
+        
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                dragging = false
+            end
+        end)
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+        update(input)
+    end
+end)
+
+CloseButton.MouseButton1Click:Connect(function() ScreenGui:Destroy() end)
+
+local currentBundle = nil
+
+local function applyAnimation(bundleName)
+    local bundle = animBundles[bundleName]
+    local animate = char:FindFirstChild("Animate")
+    if not animate then return end
+    currentBundle = bundleName
+
+    local function setIds(folderName, id)
+        local folder = animate:FindFirstChild(folderName)
+        if folder then
+            for _, anim in pairs(folder:GetChildren()) do
+                if anim:IsA("Animation") then anim.AnimationId = id end
+            end
+        end
+    end
+
+    animate.Disabled = true
+    for animType, id in pairs(bundle) do setIds(animType, id) end
+    task.wait(0.1)
+    animate.Disabled = false
+    
+    if hum then
+        for _, track in pairs(hum:GetPlayingAnimationTracks()) do track:Stop(0) end
+    end
+end
+
+local sortedNames = {}
+for name in pairs(animBundles) do table.insert(sortedNames, name) end
+table.sort(sortedNames)
+
+for _, name in ipairs(sortedNames) do
+    local btn = Instance.new("TextButton")
+    btn.Parent = ScrollFrame
+    btn.BackgroundColor3 = Color3.fromRGB(55, 55, 55)
+    btn.Size = UDim2.new(1, -10, 0, 40)
+    btn.Font = Enum.Font.Gotham
+    btn.Text = name
+    btn.TextColor3 = Color3.new(1, 1, 1)
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 8)
+    
+    btn.MouseButton1Click:Connect(function()
+        applyAnimation(name)
+        for _, b in pairs(ScrollFrame:GetChildren()) do
+            if b:IsA("TextButton") then b.BackgroundColor3 = Color3.fromRGB(55, 55, 55) end
+        end
+        btn.BackgroundColor3 = Color3.fromRGB(75, 45, 130)
+    end)
+end
+
+UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    ScrollFrame.CanvasSize = UDim2.new(0, 0, 0, UIListLayout.AbsoluteContentSize.Y + 10)
+end)
+
+player.CharacterAdded:Connect(function(newChar)
+    char = newChar
+    hum = newChar:WaitForChild("Humanoid")
+    task.wait(1)
+    if currentBundle then applyAnimation(currentBundle) end
+end)
